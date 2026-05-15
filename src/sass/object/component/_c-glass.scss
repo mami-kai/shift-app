@@ -1,0 +1,20 @@
+@use "@sass/global" as *;
+
+.c-glass-panel {
+  background: $glass-bg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid $glass-border;
+  border-radius: $radius-xl;
+  padding: myrem(16);
+  box-shadow: $shadow-md;
+  transition: transform $transition-normal, box-shadow $transition-normal;
+
+  @include mq(md) {
+    padding: myrem(32);
+  }
+}
+
+.c-glass-panel:hover {
+  box-shadow: $shadow-lg, $shadow-glow;
+}

@@ -1,0 +1,80 @@
+@use "@sass/global" as *;
+
+.p-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background-color: $border-light;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  min-width: 600px; // SP用に最低幅を確保
+}
+
+.p-calendar__scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $border-light;
+}
+
+.p-calendar__header {
+  background-color: $bg-tertiary;
+  padding: myrem(8);
+  text-align: center;
+  font-weight: 600;
+  font-size: myrem(14);
+  color: $text-secondary;
+}
+
+.p-calendar__cell {
+  background-color: $bg-secondary;
+  min-height: myrem(100);
+  padding: myrem(8);
+  transition: background-color $transition-fast;
+
+  @include mq(md) {
+    min-height: myrem(120);
+  }
+}
+
+.p-calendar__cell:hover {
+  background-color: $bg-tertiary;
+}
+
+.p-calendar__date {
+  font-size: myrem(14);
+  font-weight: 500;
+  color: $text-secondary;
+  margin-bottom: myrem(8);
+}
+
+.p-calendar__shift {
+  font-size: myrem(11);
+  padding: myrem(4) myrem(8);
+  border-radius: $radius-sm;
+  background: $bg-tertiary;
+  margin-bottom: myrem(4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 3px solid $accent-primary;
+  cursor: pointer;
+
+  @include mq(md) {
+    font-size: myrem(12);
+  }
+}
+
+.p-calendar__shift:hover {
+  filter: brightness(0.95);
+}
+
+.p-calendar__shift--substitute {
+  border-left-color: $warning;
+}
+
+.p-calendar__shift--unassigned {
+  border-left-color: $danger;
+  background: rgba(239, 68, 68, 0.05);
+}

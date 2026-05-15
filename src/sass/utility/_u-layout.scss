@@ -1,0 +1,49 @@
+@use "@sass/global" as *;
+
+.u-flex { display: flex; }
+.u-flex-col { display: flex; flex-direction: column; }
+.u-items-center { align-items: center; }
+.u-justify-between { justify-content: space-between; }
+.u-justify-center { justify-content: center; }
+.u-gap-2 { gap: myrem(8); }
+.u-gap-4 { gap: myrem(16); }
+.u-gap-6 { gap: myrem(24); }
+
+.u-mt-4 { margin-top: myrem(16); }
+.u-mb-2 { margin-bottom: myrem(8); }
+.u-mb-4 { margin-bottom: myrem(16); }
+.u-mb-6 { margin-bottom: myrem(24); }
+.u-mb-8 { margin-bottom: myrem(32); }
+
+.u-w-full { width: 100%; }
+.u-text-center { text-align: center; }
+.u-text-left { text-align: left; }
+
+.u-font-bold { font-weight: bold; }
+.u-text-sm { font-size: myrem(14); }
+.u-text-xs { font-size: myrem(12); }
+.u-text-lg { font-size: myrem(18); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.u-animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+// SPのみ非表示 / PCのみ非表示
+.u-hidden-sp {
+  display: none;
+  @include mq(md) {
+    display: block; // または flex など元の要素に合わせて適宜上書きが必要になる場合あり
+  }
+}
+
+.u-hidden-pc {
+  display: block;
+  @include mq(md) {
+    display: none;
+  }
+}

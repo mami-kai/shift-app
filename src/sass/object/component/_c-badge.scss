@@ -1,0 +1,18 @@
+@use "@sass/global" as *;
+
+.c-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: myrem(4) myrem(12);
+  border-radius: $radius-full;
+  font-size: myrem(12);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.c-badge--blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.c-badge--green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.c-badge--purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.c-badge--orange { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.c-badge--red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }

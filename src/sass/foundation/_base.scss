@@ -1,0 +1,28 @@
+@use "@sass/global" as *;
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: $bg-primary;
+  color: $text-primary;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: $text-primary;
+}
+
+h1 { font-size: myrem(32); letter-spacing: -0.02em; }
+h2 { font-size: myrem(28); letter-spacing: -0.01em; }
+h3 { font-size: myrem(24); }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    // ダークモードの変数を上書き（簡易的な実装）
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}

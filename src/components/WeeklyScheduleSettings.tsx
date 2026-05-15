@@ -38,24 +38,24 @@ const WeeklyScheduleSettings: React.FC = () => {
   };
 
   return (
-    <div className="flex-col gap-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="u-flex-col u-gap-6">
+      <div className="u-flex u-justify-between u-items-center u-mb-6 md:u-flex-col md:u-items-start md:u-gap-4">
         <div>
           <h2>基本時間割設定</h2>
-          <p className="text-secondary mt-1">1週間の基本的な時間割と担当の先生を固定で設定します</p>
+          <p className="u-mt-2" style={{ color: 'var(--text-secondary)' }}>1週間の基本的な時間割と担当の先生を固定で設定します</p>
         </div>
-        <button className="btn btn-primary" onClick={handleSave}>
+        <button className="c-btn c-btn--primary" onClick={handleSave}>
           設定を保存
         </button>
       </div>
 
-      <div className="table-container">
-        <table className="premium-table">
+      <div className="c-table-container">
+        <table className="c-table">
           <thead>
             <tr>
-              <th className="w-24">曜日</th>
+              <th style={{ width: '6rem' }}>曜日</th>
               {slots.map(slot => (
-                <th key={slot.id} className="min-w-[200px]">{slot.name}</th>
+                <th key={slot.id} style={{ minWidth: '200px' }}>{slot.name}</th>
               ))}
             </tr>
           </thead>
@@ -64,23 +64,23 @@ const WeeklyScheduleSettings: React.FC = () => {
               const day = dayIndex as DayOfWeek;
               return (
                 <tr key={day}>
-                  <td className="font-bold text-center bg-tertiary border-r border-light">{dayName}</td>
+                  <td className="u-font-bold u-text-center" style={{ backgroundColor: 'var(--bg-tertiary)', borderRight: '1px solid var(--border-light)' }}>{dayName}</td>
                   {slots.map(slot => {
                     const entries = localSchedule.filter(e => e.dayOfWeek === day && e.slotId === slot.id);
                     return (
-                      <td key={slot.id} className="align-top border-r border-light">
-                        <div className="flex flex-col gap-2">
+                      <td key={slot.id} style={{ verticalAlign: 'top', borderRight: '1px solid var(--border-light)' }}>
+                        <div className="u-flex-col u-gap-2">
                           {entries.map(entry => (
-                            <div key={entry.id} className="p-3 border border-light rounded-md bg-white shadow-sm flex flex-col gap-2 relative group">
+                            <div key={entry.id} className="u-flex-col u-gap-2" style={{ padding: '0.75rem', border: '1px solid var(--border-light)', borderRadius: '0.375rem', backgroundColor: 'var(--bg-secondary)', position: 'relative' }}>
                               <select 
-                                className="form-select !py-1 !px-2 !text-sm"
+                                className="c-form-select" style={{ padding: '0.25rem 0.5rem', fontSize: '0.875rem' }}
                                 value={entry.subject}
                                 onChange={e => updateEntry(entry.id, { subject: e.target.value as Subject })}
                               >
                                 {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                               </select>
                               <select 
-                                className="form-select !py-1 !px-2 !text-sm"
+                                className="c-form-select" style={{ padding: '0.25rem 0.5rem', fontSize: '0.875rem' }}
                                 value={entry.mainTeacherId}
                                 onChange={e => updateEntry(entry.id, { mainTeacherId: e.target.value })}
                               >
@@ -92,7 +92,8 @@ const WeeklyScheduleSettings: React.FC = () => {
                                   ))}
                               </select>
                               <button 
-                                className="absolute -top-2 -right-2 bg-danger text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                                className="c-btn c-btn--danger"
+                                style={{ position: 'absolute', top: '-0.5rem', right: '-0.5rem', padding: '0.25rem', borderRadius: '9999px' }}
                                 onClick={() => removeEntry(entry.id)}
                               >
                                 <Trash2 size={12} />
@@ -100,7 +101,8 @@ const WeeklyScheduleSettings: React.FC = () => {
                             </div>
                           ))}
                           <button 
-                            className="btn btn-secondary !py-1 !px-2 !text-xs w-full border-dashed flex justify-center text-secondary hover:text-primary"
+                            className="c-btn c-btn--secondary u-w-full u-justify-center"
+                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', borderStyle: 'dashed' }}
                             onClick={() => addEntry(day, slot.id)}
                           >
                             <Plus size={14} /> 追加

@@ -1,0 +1,46 @@
+@use "@sass/global" as *;
+
+.c-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $border-light;
+  background: $bg-secondary;
+}
+
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px; // 横スクロール対応のため最低幅を指定
+}
+
+.c-table th {
+  background-color: $bg-tertiary;
+  padding: myrem(16) myrem(24);
+  font-weight: 600;
+  font-size: myrem(14);
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid $border-light;
+  white-space: nowrap;
+}
+
+.c-table td {
+  padding: myrem(16) myrem(24);
+  border-bottom: 1px solid $border-light;
+  color: $text-primary;
+}
+
+.c-table tr:last-child td {
+  border-bottom: none;
+}
+
+.c-table tr {
+  transition: background-color $transition-fast;
+}
+
+.c-table tr:hover {
+  background-color: $bg-tertiary;
+}

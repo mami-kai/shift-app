@@ -1,0 +1,25 @@
+@use "@sass/global" as *;
+
+.l-sidebar {
+  width: 100%;
+  background: $bg-secondary;
+  border-bottom: 1px solid $border-light;
+  padding: myrem(16) myrem(24);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+
+  @include mq(md) {
+    width: myrem(280);
+    border-bottom: none;
+    border-right: 1px solid $border-light;
+    padding: myrem(32) myrem(24);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: myrem(8);
+    box-shadow: $shadow-sm;
+  }
+}

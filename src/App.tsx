@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, Settings, Users, Clock } from 'lucide-react';
+import { Calendar, Settings, Users, Clock, Menu, X } from 'lucide-react';
 import TeacherSettings from './components/TeacherSettings';
 import WeeklyScheduleSettings from './components/WeeklyScheduleSettings';
 import ShiftGenerator from './components/ShiftGenerator';
@@ -8,53 +8,68 @@ import SubjectQuotaSettings from './components/SubjectQuotaSettings';
 
 function App() {
   const [activeTab, setActiveTab] = useState<'teachers' | 'schedule' | 'quotas' | 'generator' | 'calendar'>('calendar');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleNavClick = (tab: typeof activeTab) => {
+    setActiveTab(tab);
+    setIsMenuOpen(false); // Close menu on SP after selection
+  };
 
   return (
-    <div className="app-container">
-      <aside className="sidebar">
-        <div className="mb-8">
-          <h1 className="text-xl font-bold flex items-center gap-2">
-            <Calendar className="text-blue-500" />
-            <span>SmartShift</span>
-          </h1>
-          <p className="text-xs text-gray-500 mt-1">プレミアム塾シフト管理</p>
+    <div className="l-app-container">
+      <aside className="l-sidebar p-sidebar">
+        <div className="u-flex u-justify-between u-items-center u-w-full md:u-flex-col md:u-items-start md:u-w-auto">
+          <div>
+            <h1 className="p-sidebar__logo">
+              <Calendar className="u-text-blue-500" />
+              <span>SmartShift</span>
+            </h1>
+            <p className="p-sidebar__desc">プレミアム塾シフト管理</p>
+          </div>
+          
+          <button 
+            className="p-sidebar__hamburger"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
-        <nav className="flex-col gap-2">
+        <nav className={`p-sidebar__nav ${isMenuOpen ? 'p-sidebar__nav--open' : ''}`}>
           <div 
-            className={`nav-item ${activeTab === 'calendar' ? 'active' : ''}`}
-            onClick={() => setActiveTab('calendar')}
+            className={`p-sidebar__item ${activeTab === 'calendar' ? 'p-sidebar__item--active' : ''}`}
+            onClick={() => handleNavClick('calendar')}
           >
             <Calendar size={20} />
             <span>カレンダー・出力</span>
           </div>
           <div 
-            className={`nav-item ${activeTab === 'generator' ? 'active' : ''}`}
-            onClick={() => setActiveTab('generator')}
+            className={`p-sidebar__item ${activeTab === 'generator' ? 'p-sidebar__item--active' : ''}`}
+            onClick={() => handleNavClick('generator')}
           >
             <Clock size={20} />
             <span>シフト自動生成</span>
           </div>
-          <div className="mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+          <div className="p-sidebar__heading">
             設定
           </div>
           <div 
-            className={`nav-item ${activeTab === 'teachers' ? 'active' : ''}`}
-            onClick={() => setActiveTab('teachers')}
+            className={`p-sidebar__item ${activeTab === 'teachers' ? 'p-sidebar__item--active' : ''}`}
+            onClick={() => handleNavClick('teachers')}
           >
             <Users size={20} />
             <span>先生設定</span>
           </div>
           <div 
-            className={`nav-item ${activeTab === 'schedule' ? 'active' : ''}`}
-            onClick={() => setActiveTab('schedule')}
+            className={`p-sidebar__item ${activeTab === 'schedule' ? 'p-sidebar__item--active' : ''}`}
+            onClick={() => handleNavClick('schedule')}
           >
             <Settings size={20} />
             <span>基本時間割設定</span>
           </div>
           <div 
-            className={`nav-item ${activeTab === 'quotas' ? 'active' : ''}`}
-            onClick={() => setActiveTab('quotas')}
+            className={`p-sidebar__item ${activeTab === 'quotas' ? 'p-sidebar__item--active' : ''}`}
+            onClick={() => handleNavClick('quotas')}
           >
             <Settings size={20} />
             <span>月間コマ数設定</span>
@@ -62,8 +77,8 @@ function App() {
         </nav>
       </aside>
 
-      <main className="main-content">
-        <div className="animate-fade-in">
+      <main className="l-main">
+        <div className="u-animate-fade-in">
           {activeTab === 'teachers' && <TeacherSettings />}
           {activeTab === 'schedule' && <WeeklyScheduleSettings />}
           {activeTab === 'quotas' && <SubjectQuotaSettings />}

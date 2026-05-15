@@ -1,8 +1,11 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { AppState } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 
-export const useStore = create<AppState>((set) => ({
+export const useStore = create<AppState>()(
+  persist(
+    (set) => ({
   teachers: [
     { id: 't1', name: '佐藤 太郎', subjects: ['算数', '理科'], regularDaysOff: [0, 6], totalDaysOff: 8, preferredDaysOff: [] },
     { id: 't2', name: '鈴木 花子', subjects: ['英語', '国語'], regularDaysOff: [0, 1], totalDaysOff: 8, preferredDaysOff: [] },
@@ -40,7 +43,19 @@ export const useStore = create<AppState>((set) => ({
   updateWeeklySchedule: (entries) => set({ weeklySchedule: entries }),
   updateSubjectQuotas: (quotas) => set({ subjectQuotas: quotas }),
   setShifts: (shifts) => set({ shifts }),
+  mergeShifts: (year, month, newShifts) => set((state) => {
+    const filteredShifts = state.shifts.filter(s => {
+      const d = new Date(s.date);
+      return !(d.getFullYear() === year && d.getMonth() + 1 === month);
+    });
+    return { shifts: [...filteredShifts, ...newShifts] };
+  }),
   updateShift: (id, updatedShift) => set((state) => ({
     shifts: state.shifts.map((s) => (s.id === id ? { ...s, ...updatedShift } : s)),
   })),
-}));
+    }),
+    {
+      name: 'smartshift-storage',
+    }
+  )
+);

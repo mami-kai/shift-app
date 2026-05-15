@@ -48,5 +48,6 @@ export interface AppState {
   updateWeeklySchedule: (entries: WeeklyScheduleEntry[]) => void;
   updateSubjectQuotas: (quotas: Record<Subject, number>) => void;
   setShifts: (shifts: ShiftEntry[]) => void;
+  mergeShifts: (year: number, month: number, shifts: ShiftEntry[]) => void;
   updateShift: (id: string, shift: Partial<ShiftEntry>) => void;
 }

@@ -1,0 +1,88 @@
+@use "@sass/global" as *;
+
+.p-sidebar__logo {
+  font-size: myrem(20);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: myrem(8);
+}
+
+.p-sidebar__desc {
+  font-size: myrem(12);
+  color: $text-secondary;
+  margin-top: myrem(4);
+  display: none; // SPでは非表示
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.p-sidebar__nav {
+  display: none; // SPではハンバーガーメニューから表示するか、初期非表示
+  flex-direction: column;
+  gap: myrem(8);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: $bg-secondary;
+  padding: myrem(16);
+  box-shadow: $shadow-md;
+  
+  @include mq(md) {
+    display: flex;
+    position: static;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+.p-sidebar__nav--open {
+  display: flex;
+}
+
+.p-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: myrem(12);
+  padding: myrem(14) myrem(16);
+  border-radius: $radius-md;
+  color: $text-secondary;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all $transition-fast;
+  cursor: pointer;
+}
+
+.p-sidebar__item:hover {
+  background-color: $bg-tertiary;
+  color: $text-primary;
+}
+
+.p-sidebar__item--active {
+  background-color: $accent-light;
+  color: $accent-primary;
+}
+
+.p-sidebar__heading {
+  margin-top: myrem(24);
+  margin-bottom: myrem(8);
+  font-size: myrem(12);
+  font-weight: 600;
+  color: $text-tertiary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.p-sidebar__hamburger {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $text-primary;
+  
+  @include mq(md) {
+    display: none;
+  }
+}

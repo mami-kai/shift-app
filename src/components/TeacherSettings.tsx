@@ -56,31 +56,31 @@ const TeacherSettings: React.FC = () => {
   };
 
   return (
-    <div className="flex-col gap-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="u-flex-col u-gap-6">
+      <div className="u-flex u-justify-between u-items-center u-mb-6">
         <div>
           <h2>先生設定</h2>
-          <p className="text-secondary mt-1">講師の情報と休日の条件を設定します</p>
+          <p className="u-mt-2" style={{ color: 'var(--text-secondary)' }}>講師の情報と休日の条件を設定します</p>
         </div>
       </div>
 
-      <div className="glass-panel mb-8">
-        <h3 className="mb-4">{editingId ? '先生の編集' : '新規登録'}</h3>
-        <div className="flex gap-4 items-end flex-wrap">
-          <div className="form-group mb-0 flex-1 min-w-[200px]">
-            <label className="form-label">名前</label>
+      <div className="c-glass-panel u-mb-8">
+        <h3 className="u-mb-4">{editingId ? '先生の編集' : '新規登録'}</h3>
+        <div className="u-flex u-gap-4 u-items-center" style={{ flexWrap: 'wrap', alignItems: 'flex-end' }}>
+          <div className="c-form-group u-mb-0" style={{ flex: 1, minWidth: '200px' }}>
+            <label className="c-form-label">名前</label>
             <input 
-              className="form-input" 
+              className="c-form-input" 
               value={name} 
               onChange={e => setName(e.target.value)} 
               placeholder="山田 太郎"
             />
           </div>
-          <div className="form-group mb-0 flex-1 min-w-[150px]">
-            <label className="form-label">月間休日数</label>
+          <div className="c-form-group u-mb-0" style={{ flex: 1, minWidth: '150px' }}>
+            <label className="c-form-label">月間休日数</label>
             <input 
               type="number" 
-              className="form-input" 
+              className="c-form-input" 
               value={totalDaysOff} 
               onChange={e => setTotalDaysOff(Number(e.target.value))} 
               min={0} max={31}
@@ -88,11 +88,11 @@ const TeacherSettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4">
-          <label className="form-label">担当科目</label>
-          <div className="flex gap-2 flex-wrap">
+        <div className="u-mt-4">
+          <label className="c-form-label">担当科目</label>
+          <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
             {SUBJECTS.map(subj => (
-              <label key={subj} className="flex items-center gap-2 cursor-pointer p-2 border border-light rounded-md hover:bg-tertiary">
+              <label key={subj} className="u-flex u-items-center u-gap-2" style={{ cursor: 'pointer', padding: '0.5rem', border: '1px solid var(--border-light)', borderRadius: '0.375rem' }}>
                 <input 
                   type="checkbox" 
                   checked={subjects.includes(subj)}
@@ -107,11 +107,11 @@ const TeacherSettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4">
-          <label className="form-label">定休日</label>
-          <div className="flex gap-2 flex-wrap">
+        <div className="u-mt-4">
+          <label className="c-form-label">定休日</label>
+          <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
             {DAYS.map((day, i) => (
-              <label key={i} className="flex items-center gap-2 cursor-pointer p-2 border border-light rounded-md hover:bg-tertiary">
+              <label key={i} className="u-flex u-items-center u-gap-2" style={{ cursor: 'pointer', padding: '0.5rem', border: '1px solid var(--border-light)', borderRadius: '0.375rem' }}>
                 <input 
                   type="checkbox" 
                   checked={regularDaysOff.includes(i as DayOfWeek)}
@@ -126,17 +126,18 @@ const TeacherSettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4">
-          <label className="form-label">希望休</label>
-          <div className="flex gap-2 mb-2">
+        <div className="u-mt-4">
+          <label className="c-form-label">希望休</label>
+          <div className="u-flex u-gap-2 u-mb-2">
             <input 
               type="date" 
-              className="form-input !w-auto" 
+              className="c-form-input" 
+              style={{ width: 'auto' }}
               value={newPrefDate}
               onChange={e => setNewPrefDate(e.target.value)}
             />
             <button 
-              className="btn btn-secondary"
+              className="c-btn c-btn--secondary"
               onClick={() => {
                 if (newPrefDate && !preferredDaysOff.includes(newPrefDate)) {
                   setPreferredDaysOff([...preferredDaysOff, newPrefDate]);
@@ -145,12 +146,13 @@ const TeacherSettings: React.FC = () => {
               }}
             >追加</button>
           </div>
-          <div className="flex gap-2 flex-wrap">
+          <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
             {preferredDaysOff.map(date => (
-              <span key={date} className="badge badge-purple flex items-center gap-1">
+              <span key={date} className="c-badge c-badge--purple u-flex u-items-center u-gap-2">
                 {date}
                 <button 
-                  className="text-danger hover:text-red-700" 
+                  className="u-text-center" 
+                  style={{ color: 'var(--danger)', cursor: 'pointer', border: 'none', background: 'none' }}
                   onClick={() => setPreferredDaysOff(preferredDaysOff.filter(d => d !== date))}
                 >
                   <Trash2 size={12} />
@@ -160,20 +162,20 @@ const TeacherSettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex gap-2">
-          <button className="btn btn-primary" onClick={handleSave}>
+        <div className="u-mt-6 u-flex u-gap-2">
+          <button className="c-btn c-btn--primary" onClick={handleSave}>
             {editingId ? '更新する' : '追加する'}
           </button>
           {editingId && (
-            <button className="btn btn-secondary" onClick={resetForm}>
+            <button className="c-btn c-btn--secondary" onClick={resetForm}>
               キャンセル
             </button>
           )}
         </div>
       </div>
 
-      <div className="table-container">
-        <table className="premium-table">
+      <div className="c-table-container">
+        <table className="c-table">
           <thead>
             <tr>
               <th>名前</th>
@@ -181,34 +183,34 @@ const TeacherSettings: React.FC = () => {
               <th>定休日</th>
               <th>希望休</th>
               <th>月間休日数</th>
-              <th className="text-right">操作</th>
+              <th className="u-text-center">操作</th>
             </tr>
           </thead>
           <tbody>
             {teachers.map(teacher => (
               <tr key={teacher.id}>
-                <td className="font-medium">{teacher.name}</td>
+                <td className="u-font-bold">{teacher.name}</td>
                 <td>
-                  <div className="flex gap-1 flex-wrap">
-                    {teacher.subjects.map(s => <span key={s} className="badge badge-blue">{s}</span>)}
+                  <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
+                    {teacher.subjects.map(s => <span key={s} className="c-badge c-badge--blue">{s}</span>)}
                   </div>
                 </td>
                 <td>
-                  <div className="flex gap-1 flex-wrap">
-                    {teacher.regularDaysOff.map(d => <span key={d} className="badge badge-orange">{DAYS[d]}</span>)}
+                  <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
+                    {teacher.regularDaysOff.map(d => <span key={d} className="c-badge c-badge--orange">{DAYS[d]}</span>)}
                   </div>
                 </td>
                 <td>
-                  <div className="flex gap-1 flex-wrap">
-                    {teacher.preferredDaysOff?.map(d => <span key={d} className="badge badge-purple">{d}</span>)}
+                  <div className="u-flex u-gap-2" style={{ flexWrap: 'wrap' }}>
+                    {teacher.preferredDaysOff?.map(d => <span key={d} className="c-badge c-badge--purple">{d}</span>)}
                   </div>
                 </td>
                 <td>{teacher.totalDaysOff}日</td>
-                <td className="text-right">
-                  <button className="btn btn-secondary mr-2 !p-2" onClick={() => handleEdit(teacher)}>
+                <td className="u-text-center">
+                  <button className="c-btn c-btn--secondary u-mb-2" style={{ padding: '0.5rem', marginRight: '0.5rem' }} onClick={() => handleEdit(teacher)}>
                     <Edit2 size={16} />
                   </button>
-                  <button className="btn btn-danger !p-2" onClick={() => deleteTeacher(teacher.id)}>
+                  <button className="c-btn c-btn--danger u-mb-2" style={{ padding: '0.5rem' }} onClick={() => deleteTeacher(teacher.id)}>
                     <Trash2 size={16} />
                   </button>
                 </td>
@@ -216,7 +218,7 @@ const TeacherSettings: React.FC = () => {
             ))}
             {teachers.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-center py-8 text-secondary">
+                <td colSpan={6} className="u-text-center" style={{ padding: '2rem', color: 'var(--text-secondary)' }}>
                   登録されている先生がいません
                 </td>
               </tr>

@@ -116,19 +116,19 @@ const ShiftCalendar: React.FC = () => {
   };
 
   return (
-    <div className="flex-col gap-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="u-flex-col u-gap-6">
+      <div className="u-flex u-justify-between u-items-center u-mb-6 md:u-flex-col md:u-items-start">
         <div>
           <h2>シフトカレンダー</h2>
-          <div className="flex items-center gap-4 mt-2">
-            <button className="btn btn-secondary !py-1" onClick={() => {
+          <div className="u-flex u-items-center u-gap-4 u-mt-4">
+            <button className="c-btn c-btn--secondary !py-1" onClick={() => {
               if (currentMonth === 1) { setCurrentMonth(12); setCurrentYear(y => y - 1); }
               else setCurrentMonth(m => m - 1);
             }}>
               &lt; 前月
             </button>
-            <span className="text-xl font-bold">{currentYear}年 {currentMonth}月</span>
-            <button className="btn btn-secondary !py-1" onClick={() => {
+            <span className="u-text-lg u-font-bold">{currentYear}年 {currentMonth}月</span>
+            <button className="c-btn c-btn--secondary !py-1" onClick={() => {
               if (currentMonth === 12) { setCurrentMonth(1); setCurrentYear(y => y + 1); }
               else setCurrentMonth(m => m + 1);
             }}>
@@ -137,37 +137,44 @@ const ShiftCalendar: React.FC = () => {
           </div>
         </div>
         
-        <div className="flex gap-2">
-          <button className="btn btn-secondary" onClick={exportToExcel}>
+        <div className="u-flex u-gap-2 u-mt-4">
+          <button className="c-btn c-btn--secondary" onClick={exportToExcel}>
             <Download size={16} /> Excel出力
           </button>
-          <button className="btn btn-primary" onClick={exportToPDF}>
+          <button className="c-btn c-btn--primary" onClick={exportToPDF}>
             <Download size={16} /> PDF出力
           </button>
         </div>
       </div>
 
-      <div className="calendar-grid bg-white">
+      <div className="p-calendar__scroll">
+        <div className="p-calendar__grid">
         {DAYS.map(d => (
-          <div key={d} className="calendar-header">{d}</div>
+          <div key={d} className="p-calendar__header">{d}</div>
         ))}
         
         {Array.from({ length: startDay }).map((_, i) => (
-          <div key={`empty-${i}`} className="calendar-cell bg-gray-50 opacity-50"></div>
+          <div key={`empty-${i}`} className="p-calendar__cell u-bg-gray-50 opacity-50"></div>
         ))}
 
         {Array.from({ length: daysInMonth }).map((_, i) => {
           const date = i + 1;
           const dateStr = format(new Date(currentYear, currentMonth - 1, date), 'yyyy-MM-dd');
-          const dayShifts = currentMonthShifts.filter(s => s.date === dateStr);
+          const dayShifts = currentMonthShifts
+            .filter(s => s.date === dateStr)
+            .sort((a, b) => {
+              const indexA = slots.findIndex(slot => slot.id === a.slotId);
+              const indexB = slots.findIndex(slot => slot.id === b.slotId);
+              return indexA - indexB;
+            });
           
           // この日が希望休の先生を探す
           const teachersOff = teachers.filter(t => t.preferredDaysOff && t.preferredDaysOff.includes(dateStr));
 
           return (
-            <div key={date} className="calendar-cell relative group flex flex-col">
-              <div className="flex justify-between items-start mb-2">
-                <div className="calendar-date mb-0">{date}</div>
+            <div key={date} className="p-calendar__cell u-flex-col relative group">
+              <div className="u-flex u-justify-between items-start u-mb-2">
+                <div className="p-calendar__date">{date}</div>
                 {teachersOff.length > 0 && (
                   <div className="text-[10px] text-purple-600 bg-purple-50 px-1 rounded truncate max-w-[80px]" title={`希望休: ${teachersOff.map(t => t.name).join(', ')}`}>
                     休: {teachersOff.map(t => t.name.split(' ')[0]).join(', ')}
@@ -180,16 +187,16 @@ const ShiftCalendar: React.FC = () => {
                   const teacher = teachers.find(t => t.id === shift.teacherId);
                   const isEditing = editingShiftId === shift.id;
                   
-                  let shiftClass = "shift-slot ";
-                  if (!teacher) shiftClass += "shift-unassigned";
-                  else if (shift.isSubstitute) shiftClass += "shift-substitute";
+                  let shiftClass = "p-calendar__shift ";
+                  if (!teacher) shiftClass += "p-calendar__shift--unassigned";
+                  else if (shift.isSubstitute) shiftClass += "p-calendar__shift--substitute";
 
                   return (
                     <div key={shift.id} className={shiftClass} onClick={() => !isEditing && handleEditClick(shift.id, shift.teacherId)}>
                       {isEditing ? (
-                        <div className="flex items-center gap-1 w-full" onClick={e => e.stopPropagation()}>
+                        <div className="u-flex items-center u-gap-2 u-w-full" onClick={e => e.stopPropagation()}>
                           <select 
-                            className="form-select !py-0 !px-1 !text-xs w-full"
+                            className="c-form-select !py-0 !px-1 !text-xs u-w-full"
                             value={editTeacherId}
                             onChange={e => setEditTeacherId(e.target.value)}
                             autoFocus
@@ -217,9 +224,10 @@ const ShiftCalendar: React.FC = () => {
             </div>
           );
         })}
+        </div>
       </div>
       
-      <div className="mt-4 flex gap-4 text-sm text-secondary">
+      <div className="u-mt-4 u-flex u-gap-4 u-text-sm text-secondary">
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> 基本担当</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span> 代替担当</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-500 inline-block"></span> 担当未定</div>

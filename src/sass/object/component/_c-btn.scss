@@ -1,0 +1,59 @@
+@use "@sass/global" as *;
+
+// components
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: myrem(8);
+  padding: myrem(10) myrem(20);
+  font-weight: 500;
+  font-size: myrem(15);
+  border-radius: $radius-md;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  outline: none;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.c-btn--primary {
+  background-color: $accent-primary;
+  color: white;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.c-btn--primary:hover {
+  background-color: $accent-hover;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.4);
+}
+
+.c-btn--primary:active {
+  transform: translateY(0);
+}
+
+.c-btn--secondary {
+  background-color: $bg-tertiary;
+  color: $text-primary;
+  border: 1px solid $border-light;
+}
+
+.c-btn--secondary:hover {
+  background-color: $border-light;
+}
+
+.c-btn--danger {
+  background-color: $danger;
+  color: white;
+}
+
+.c-btn--danger:hover {
+  background-color: #dc2626;
+}
+
+// full width modifier
+.c-btn--full {
+  width: 100%;
+}

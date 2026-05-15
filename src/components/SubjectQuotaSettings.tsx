@@ -22,35 +22,36 @@ const SubjectQuotaSettings: React.FC = () => {
   };
 
   return (
-    <div className="flex-col gap-6 max-w-xl">
-      <div className="flex justify-between items-center mb-6">
+    <div className="u-flex-col u-gap-6" style={{ maxWidth: '36rem' }}>
+      <div className="u-flex u-justify-between u-items-center u-mb-6 md:u-flex-col md:u-items-start">
         <div>
           <h2>月間コマ数設定</h2>
-          <p className="text-secondary mt-1">各教科で月に必要な時間数（コマ数）を設定します</p>
+          <p className="u-mt-2" style={{ color: 'var(--text-secondary)' }}>各教科で月に必要な時間数（コマ数）を設定します</p>
         </div>
       </div>
 
-      <div className="glass-panel mb-8">
-        <div className="flex flex-col gap-4">
+      <div className="c-glass-panel u-mb-8">
+        <div className="u-flex-col u-gap-4">
           {SUBJECTS.map((subj) => (
-            <div key={subj} className="flex items-center justify-between p-3 border border-light rounded-md bg-white">
-              <span className="font-bold text-lg w-20">{subj}</span>
-              <div className="flex items-center gap-2">
+            <div key={subj} className="u-flex u-items-center u-justify-between" style={{ padding: '0.75rem', border: '1px solid var(--border-light)', borderRadius: '0.375rem', backgroundColor: 'var(--bg-secondary)' }}>
+              <span className="u-font-bold u-text-lg" style={{ width: '5rem' }}>{subj}</span>
+              <div className="u-flex u-items-center u-gap-2">
                 <input
                   type="number"
                   min="0"
                   value={localQuotas[subj]}
                   onChange={(e) => handleQuotaChange(subj, e.target.value)}
-                  className="form-input !w-24 text-right"
+                  className="c-form-input"
+                  style={{ width: '6rem', textAlign: 'right' }}
                 />
-                <span className="text-secondary">コマ</span>
+                <span style={{ color: 'var(--text-secondary)' }}>コマ</span>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-8 flex justify-end">
-          <button className="btn btn-primary" onClick={handleSave}>
+        <div className="u-mt-8 u-flex" style={{ justifyContent: 'flex-end' }}>
+          <button className="c-btn c-btn--primary" onClick={handleSave}>
             設定を保存
           </button>
         </div>

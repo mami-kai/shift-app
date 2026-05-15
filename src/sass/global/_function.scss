@@ -1,0 +1,9 @@
+@use "sass:math";
+
+@function myrem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+@function vw($viewport, $pixels) {
+  @return math.div($pixels, $viewport) * 100vw;
+}

@@ -1,0 +1,13 @@
+@use "@sass/global" as *;
+
+.l-main {
+  flex: 1;
+  padding: myrem(16);
+  overflow-y: auto;
+  background: $bg-primary;
+  width: 100%;
+
+  @include mq(md) {
+    padding: myrem(32) myrem(48);
+  }
+}

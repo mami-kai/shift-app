@@ -1,0 +1,49 @@
+@use "@sass/global" as *;
+
+.c-form-group {
+  margin-bottom: myrem(24);
+}
+
+.c-form-label {
+  display: block;
+  font-size: myrem(14);
+  font-weight: 500;
+  color: $text-secondary;
+  margin-bottom: myrem(8);
+}
+
+.c-form-input {
+  width: 100%;
+  padding: myrem(12) myrem(16);
+  font-size: myrem(16);
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  background-color: $bg-secondary;
+  color: $text-primary;
+  transition: all $transition-fast;
+  font-family: inherit;
+}
+
+.c-form-input:focus {
+  outline: none;
+  border-color: $accent-primary;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.c-form-select {
+  width: 100%;
+  padding: myrem(12) myrem(16);
+  font-size: myrem(16);
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  background-color: $bg-secondary;
+  color: $text-primary;
+  transition: all $transition-fast;
+  font-family: inherit;
+}
+
+.c-form-select:focus {
+  outline: none;
+  border-color: $accent-primary;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
